@@ -6,7 +6,7 @@ int main(){
     enum pinType board[22][22]={};
     int count=0,number;
     char letter,cont='y';
-    int num,chr;
+    int num,chr,valid;
     while(cont=='y'){
         chr=65;
         printf("    ");
@@ -37,7 +37,26 @@ int main(){
         }
         if(count%2==0) printf("Player Red's turn: ");
         if(count%2) printf("Player Blue's turn: ");
-        scanf(" %c%d",&letter,&number);
+        valid=0;
+        while(!valid){
+            scanf(" %c%d",&letter,&number);
+            if((letter=='A' && number==0) || (letter=='V' && number==0) || (letter=='A' && number==21) || (letter=='V' && number==21)){
+                printf("Invalid pin postion. Please enter a different pin position: ");
+                continue;
+            }
+            if(count%2==0 && (letter=='A' || letter=='V')){
+                printf("Red Player's pins cannot be placed in this column. Please enter a different pin position: ");
+                continue;
+            }
+            if(count%2 && (number==0 || number==21)){
+                printf("Blue Player's pins cannot be placed in this row. Please enter a different pin position: ");
+                continue;
+            }  
+            if(board[number][letter-'A']==Unused){
+                valid =1;
+            }
+            else printf("Pin %c%d has already been used! Please enter different pin position: ",letter,number);
+        } 
         if(count%2==0) board[number][letter-'A']=Red;
         if(count%2) board[number][letter-'A']=Blue;
         count++;
