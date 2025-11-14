@@ -33,6 +33,8 @@ int main(){
                 if(board[i][j]==Unused) printf("*  ");
                 if(board[i][j]==Red) printf("\033[1;31m*  \033[0m");
                 if(board[i][j]==Blue) printf("\x1b[1m\x1b[34m*  \x1b[0m");
+                if(board[i][j]==RConnected) printf("\033[1;31mR  \033[0m");
+                if(board[i][j]==BConnected) printf("\x1b[1m\x1b[34mB  \x1b[0m");
                 if((i!=0 && i!=23) && (j==0 || j==22)) printf("\x1b[1m\x1b[34m|\x1b[0m  ");
             }
             printf("\n");
@@ -59,8 +61,125 @@ int main(){
             }
             else printf("Pin %c%d has already been used! Please enter different pin position: ",letter,number);
         } 
-        if(count%2==0) board[number][letter-'A']=Red;
-        if(count%2) board[number][letter-'A']=Blue;
+        if(count%2==0){
+            if(number-1>=0 && letter-'A'-2>'A'){
+                if(board[number-1][letter-'A'-2]==Red || board[number-1][letter-'A'-2]==RConnected){
+                    board[number-1][letter-'A'-2]==RConnected;
+                    board[number][letter-'A']=RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-2,number-1);
+                }
+            }
+            if(number-2>=0 && letter-'A'-1>'A'){
+                if(board[number-2][letter-'A'-1]==Red || board[number-2][letter-'A'-1]==RConnected){
+                    board[number-2][letter-'A'-1]==RConnected;
+                    board[number][letter-'A']==RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-1,number-2);
+                }
+            }
+            if(number-2>=0 && letter-'A'+1<'X'){
+                if(board[number-2][letter-'A'+1]==Red || board[number-2][letter-'A'+1]==RConnected){
+                    board[number-2][letter-'A'+1]==RConnected;
+                    board[number][letter-'A']=RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+1,number-2);
+                }
+            }
+            if(number-1>=0 && letter-'A'+2<'X'){
+                if(board[number-1][letter-'A'+2]==Red || board[number-1][letter-'A'+2]==RConnected){
+                    board[number-1][letter-'A'+2]==RConnected;
+                    board[number][letter-'A']==RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+2,number-1);
+                }
+            }
+            if(number+1<=23 && letter-'A'-2>'A'){
+                if(board[number+1][letter-'A'-2]==Red || board[number+1][letter-'A'-2]==RConnected){
+                    board[number+1][letter-'A'-2]==RConnected;
+                    board[number][letter-'A']=RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-2,number+1);
+                }
+            }
+            if(number+2<=23 && letter-'A'-1>'A'){
+                if(board[number+2][letter-'A'-1]==Red || board[number+2][letter-'A'-1]==RConnected){
+                    board[number+2][letter-'A'-1]==RConnected;
+                    board[number][letter-'A']==RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-1,number+2);
+                }
+            }
+            if(number+2<=23 && letter-'A'+1<'X'){
+                if(board[number+2][letter-'A'+1]==Red || board[number+2][letter-'A'+1]==RConnected){
+                    board[number+2][letter-'A'+1]==RConnected;
+                    board[number][letter-'A']=RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+1,number+2);
+                }
+            }
+            if(number+1<=23 && letter-'A'+2<'X'){
+                if(board[number+1][letter-'A'+2]==Red || board[number+1][letter-'A'+2]==RConnected){
+                    board[number+1][letter-'A'+2]==RConnected;
+                    board[number][letter-'A']==RConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+2,number+1);
+                }
+            }
+            if(board[number][letter-'A']==Unused) board[number][letter-'A']=Red;
+        }
+
+        if(count%2){
+            if(number-1>0 && letter-'A'-2>='A'){
+                if(board[number-1][letter-'A'-2]==Blue || board[number-1][letter-'A'-2]==BConnected){
+                    board[number-1][letter-'A'-2]==BConnected;
+                    board[number][letter-'A']=BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-2,number-1);
+                }
+            }
+            if(number-2>0 && letter-'A'-1>='A'){
+                if(board[number-2][letter-'A'-1]==Blue || board[number-2][letter-'A'-1]==BConnected){
+                    board[number-2][letter-'A'-1]==BConnected;
+                    board[number][letter-'A']==BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-1,number-2);
+                }
+            }
+            if(number-2>0 && letter-'A'+1<='X'){
+                if(board[number-2][letter-'A'+1]==Blue || board[number-2][letter-'A'+1]==BConnected){
+                    board[number-2][letter-'A'+1]==BConnected;
+                    board[number][letter-'A']=BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+1,number-2);
+                }
+            }
+            if(number-1>0 && letter-'A'+2<='X'){
+                if(board[number-1][letter-'A'+2]==Blue || board[number-1][letter-'A'+2]==BConnected){
+                    board[number-1][letter-'A'+2]==BConnected;
+                    board[number][letter-'A']==BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+2,number-1);
+                }
+            }
+            if(number+1<23 && letter-'A'-2>='A'){
+                if(board[number+1][letter-'A'-2]==Blue || board[number+1][letter-'A'-2]==BConnected){
+                    board[number+1][letter-'A'-2]==BConnected;
+                    board[number][letter-'A']=BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-2,number+1);
+                }
+            }
+            if(number+2<23 && letter-'A'-1>='A'){
+                if(board[number+2][letter-'A'-1]==Blue || board[number+2][letter-'A'-1]==BConnected){
+                    board[number+2][letter-'A'-1]==BConnected;
+                    board[number][letter-'A']==BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter-1,number+2);
+                }
+            }
+            if(number+2<23 && letter-'A'+1<='X'){
+                if(board[number+2][letter-'A'+1]==Blue || board[number+2][letter-'A'+1]==BConnected){
+                    board[number+2][letter-'A'+1]==BConnected;
+                    board[number][letter-'A']=BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+1,number+2);
+                }
+            }
+            if(number+1<23 && letter-'A'+2<='X'){
+                if(board[number+1][letter-'A'+2]==Blue || board[number+1][letter-'A'+2]==BConnected){
+                    board[number+1][letter-'A'+2]==BConnected;
+                    board[number][letter-'A']==BConnected;
+                    printf("Pin %c%d auto-linked to pin %c%d",letter,number,letter+2,number+1);
+                }
+            }
+            if(board[number][letter-'A']==Unused) board[number][letter-'A']=Blue;
+        }
         count++;
         printf("Continue?(y/N) ");
         scanf(" %c",&cont);
@@ -90,6 +209,8 @@ int main(){
                 if(board[i][j]==Unused) printf("*  ");
                 if(board[i][j]==Red) printf("\033[1;31m*  \033[0m");
                 if(board[i][j]==Blue) printf("\x1b[1m\x1b[34m*  \x1b[0m");
+                if(board[i][j]==RConnected) printf("\033[1;31mR  \033[0m");
+                if(board[i][j]==BConnected) printf("\x1b[1m\x1b[34mB  \x1b[0m");
                 if((i!=0 && i!=23) && (j==0 || j==22)) printf("\x1b[1m\x1b[34m|\x1b[0m  ");
             }
             printf("\n");
