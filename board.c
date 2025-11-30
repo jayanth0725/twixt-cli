@@ -3,22 +3,22 @@
 #include "board.h"
 
 void printBoard(pinType board[24][24]){
-    int num,chr;
+    short num,chr;
     chr=65;
     printf("    ");
-    for(int k=0;k<24;k++){
+    for(short k=0;k<24;k++){
         printf("%c  ",chr+k);
         if(k==0) printf("   ");
         if(k==22) printf("   ");
     } 
     printf("\n\n");
     num=0;
-    for(int i=0;i<24;i++){
+    for(short i=0;i<24;i++){
         if(i==1 || i==23) printf("        \033[1;31m____________________________________________________________________\033[0m\n");
         if(num<10) printf("%d   ",num++);
         else if(num>9) printf("%d  ",num++);
         if(i==0 || i==23) printf("   ");
-        for(int j=0;j<24;j++){
+        for(short j=0;j<24;j++){
             if((i==0 && j==0) || (i==23 && j==0)){
                 printf("   ");
                 continue;
@@ -36,12 +36,12 @@ void printBoard(pinType board[24][24]){
     return;
 } 
 
-void validPos(char* letter, int* number, int count, pinType board[24][24]){
-    int valid=0;
+void validPos(char* letter, short* number, short count, pinType board[24][24]){
+    short valid=0;
     while(!valid){
         *number=-1;
-        scanf(" %c%d",letter,number);
-        int c;
+        scanf(" %c%hd",letter,number);
+        short c;
         while ((c = getchar()) != '\n' && c != EOF);
         if(*letter<'A' || *letter>'X' || *number==-1){
             printf("Invalid input! Please enter only capital letter and number from 0 to 23: ");

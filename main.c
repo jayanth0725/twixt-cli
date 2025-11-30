@@ -9,7 +9,7 @@
 
 int main(){
     pinType board[24][24]={};
-    int count=0,number;
+    short count=0,number;
     char letter,cont='y';
     printf("INSTRUCTIONS: Please enter the input for placing pins as '<Letter><Number>'. Ex: Type B1 to place pin at 1st row and Bth column.\n\n");
 
@@ -44,7 +44,7 @@ int main(){
         scanf(" %c",&cont);
         if(cont!='y' && cont!='N'){
             printf("Invalid input! Please enter only 'y' or 'N': ");
-            int c;
+            short c;
             while ((c = getchar()) != '\n' && c != EOF);
             scanf(" %c",&cont);
         }

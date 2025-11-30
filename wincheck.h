@@ -1,15 +1,16 @@
 #ifndef WINCHECK_H
 #define WINCHECK_H
 #include "board.h"
+#include "connections.h"
 
-int prelimCheck(pinType board[24][24], pinType player);
+short prelimCheck(pinType board[24][24], pinType player);
 
-int checkRedPath(pinType board[24][24], int curr, int curc, int visited[24][24]);
+short checkRedPath(pinType board[24][24], short curr, short curc, short visited[24][24]);
 
-int redWin(pinType board[24][24]);
+short redWin(pinType board[24][24]);
 
-int checkBluePath(pinType board[24][24], int curr, int curc, int visited[24][24]);
+short checkBluePath(pinType board[24][24], short curr, short curc, short visited[24][24]);
 
-int blueWin(pinType board[24][24]);
+short blueWin(pinType board[24][24]);
 
 #endif
