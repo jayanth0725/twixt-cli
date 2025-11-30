@@ -4,7 +4,7 @@ CFLAGS  = -Wall -Wextra -g -O0
 
 TARGET  = twixt
 
-SRC     = main.c board.c connections.c
+SRC     = main.c board.c connections.c wincheck.c
 
 OBJ     = $(SRC:.c=.o)
 

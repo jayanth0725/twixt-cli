@@ -2,8 +2,10 @@
 #include <stdlib.h>
 #include "board.h"
 #include "connections.h"
+#include "wincheck.h"
 
 //To make the program, type 'make' and to run the program type './twixt'. To clean up the objects created type 'make clean'
+//Please use dark mode in VS Code to properly see the pin colours
 
 int main(){
     pinType board[24][24]={};
@@ -19,17 +21,41 @@ int main(){
 
         validPos(&letter,&number,count,board);
 
-        if(count%2==0) redAutoLink(letter,number,board);
+        if(count%2==0){
+            AutoLink(letter,number,board,Red);
+            if(redWin(board)){
+                printBoard(board);
+                printf("\nPlayer Red wins! Game over\n\n");
+                break;
+            } 
+        }
             
-        if(count%2) blueAutoLink(letter,number,board);
+        if(count%2){
+            AutoLink(letter,number,board,Blue);
+            if(blueWin(board)){
+                printBoard(board);
+                printf("\nPlayer Blue wins! Game over\n\n");
+                break;
+            } 
+        }
 
         count++;
         printf("Continue?(y/N) ");
         scanf(" %c",&cont);
+        if(cont!='y' && cont!='N'){
+            printf("Invalid input! Please enter only 'y' or 'N': ");
+            int c;
+            while ((c = getchar()) != '\n' && c != EOF);
+            scanf(" %c",&cont);
+        }
     }
 
     if(cont=='N') printBoard(board);
+
+    if(cont=='N' && (count-1)%2==0) printf("\nPlayer Red resigned. Player Blue wins!\n\n");
     
+    if(cont=='N' && (count-1)%2) printf("\nPlayer Blue resigned. Player Red wins!\n\n");    
+
     return 0;
 } 
 

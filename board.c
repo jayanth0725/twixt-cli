@@ -39,7 +39,14 @@ void printBoard(pinType board[24][24]){
 void validPos(char* letter, int* number, int count, pinType board[24][24]){
     int valid=0;
     while(!valid){
+        *number=-1;
         scanf(" %c%d",letter,number);
+        int c;
+        while ((c = getchar()) != '\n' && c != EOF);
+        if(*letter<'A' || *letter>'X' || *number==-1){
+            printf("Invalid input! Please enter only capital letter and number from 0 to 23: ");
+            continue;
+        }
         if((*letter=='A' && *number==0) || (*letter=='V' && *number==0) || (*letter=='A' && *number==23) || (*letter=='V' && *number==23)){
             printf("Invalid pin postion. Please enter a different pin position: ");
             continue;
