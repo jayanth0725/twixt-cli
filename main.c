@@ -11,7 +11,11 @@ int main(){
     pinType board[24][24]={};
     short count=0,number;
     char letter,cont='y';
-    printf("INSTRUCTIONS: Please enter the input for placing pins as '<Letter><Number>'. Ex: Type B1 to place pin at 1st row and Bth column.\n\n");
+    printf("INSTRUCTIONS: Please enter the input for placing pins as '<Letter><Number>'. Ex: Type B1 to place pin at 1st row and Bth column.\n");
+    printf("1. Player Red starts the game. Each player must place their pin only in an empty position.\n");
+    printf("2. If two pins of same player are a knight's move apart, and there aren't any other links crossing their path, they are automatically linked.\n");
+    printf("3. Only Player Red can place his pins in the first and last row. Similarly, only Player Blue can place his pins in the first and last column.\n");
+    printf("4. The first player to make a continuous, unbroken chain of links connecting both ends of their exclusive borders wins!\n\n");
 
     while(cont=='y'){
         printBoard(board);
