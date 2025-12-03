@@ -23,7 +23,7 @@ int main(){
 
         if(count%2==0){
             AutoLink(letter,number,board,Red);
-            if(redWin(board)){
+            if(winCheck(board,Red)){
                 printBoard(board);
                 printf("\nPlayer Red wins! Game over\n\n");
                 break;
@@ -32,7 +32,7 @@ int main(){
             
         if(count%2){
             AutoLink(letter,number,board,Blue);
-            if(blueWin(board)){
+            if(winCheck(board,Blue)){
                 printBoard(board);
                 printf("\nPlayer Blue wins! Game over\n\n");
                 break;

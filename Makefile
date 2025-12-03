@@ -16,4 +16,4 @@ $(TARGET): $(OBJ)
 
 .PHONY: clean
 clean:
-	rm -f $(TARGET) $(OBJ)
+	rm -f $(OBJ)
