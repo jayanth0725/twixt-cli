@@ -1,14 +1,69 @@
-# Twixt
-**CProgramming 2025 Project by 2025101019 Jayanth Raveendra**
+# Twixt CLI
 
-**Final Phase 2 Submission** 
+A terminal-based C implementation of the two-player board game **Twixt**, played on a 24×24 grid.
 
-The main code is in main.c and the header files are: board.h for printing the board and validating pin placements; connections.h for autolinking pins of the same colour and checking whether crosslinks interfere; wincheck.h to check whether any player has won the game yet.
+## How Twixt Works
 
-The pin coordinates must be entered as **<Letter><Number>** and you must choose to continue (enter 'y' to continue and 'N' for stopping and printing the final board state) each time you place a pin so that the players can resign at any point in the game.
+- **Goal:** Connect your two opposite borders with an unbroken chain of linked pins.
+  - **Red** moves first and connects the **top row (`0`)** to the **bottom row (`23`)**.
+  - **Blue** moves second and connects the **left column (`A`)** to the **right column (`X`)**.
+- **Placement:** On each turn, a player places one pin on an empty intersection.
+  - The four corner spaces (`A0`, `X0`, `A23`, `X23`) are off-limits.
+  - Only Red may play in rows `0` and `23`; only Blue may play in columns `A` and `X`.
+- **Auto-Linking:** Whenever a newly placed pin is a chess knight's move away (2 spaces in one axis, 1 in the other) from another pin of the same color, a link is automatically formed—provided no existing link crosses its path.
+- **Winning:** The game ends as soon as either player completes a continuous path of links between their two borders.
 
-If two pins can be connected without any interference from already connected links, the program will link them by itself and mentions it has done so.
+## Board Preview
 
-As soon as a player places the winning pin, the program breaks and declares that player as the winner.
+Connected pins are marked `R` (Red) and `B` (Blue), unlinked pins are colored `*`, and empty spaces are uncolored `*`:
 
-**To make the program, type 'make' and to run the program type './twixt'. To clean up the objects created type 'make clean'**
+```text
+    A     B  C  D  E  F  G  H  I  J  K  L  M  N  O  P  Q  R  S  T  U  V  W     X  
+
+0         *  *  *  *  *  R  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  
+        ____________________________________________________________________
+1   *  |  *  *  *  R  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  |  *  
+2   *  |  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  |  *  
+3   *  |  *  *  *  *  R  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  |  *  
+...
+9   *  |  *  *  *  *  B  R  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  |  *  
+10  *  |  *  B  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  |  *  
+11  B  |  *  *  *  B  *  *  R  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  |  *  
+...
+21  *  |  *  *  *  *  *  *  *  *  *  R  B  *  *  *  *  *  *  *  *  *  *  *  |  *  
+22  *  |  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  *  |  *  
+        ____________________________________________________________________
+23        *  *  *  *  *  *  *  *  *  *  R  *  *  *  *  *  *  *  *  *  *  *  
+
+Player Red wins! Game over
+```
+
+> **Note:** A dark terminal theme is recommended so the ANSI red and blue pin colors are easy to read.
+
+## Build & Run
+
+Requires `gcc` and `make`:
+
+```bash
+make          # Compile the twixt binary
+./twixt       # Start a game
+make test     # Run automated game fixtures
+make clean    # Remove object files, dependency files, and binary
+```
+
+## Controls
+
+- **Place a pin:** Enter `<Letter><Number>` with an uppercase column (`A`–`X`) and row (`0`–`23`), e.g. `B1` or `G15`.
+- **Continue or resign:** After each move, enter `y` to continue or `N` to stop and resign.
+
+## Project Structure
+
+- `main.c` — Game loop, turn handling, and win/resign prompts
+- `board.c` / `board.h` — Board rendering and coordinate validation
+- `connections.c` / `connections.h` — Knight's-move auto-linking and crossing-link checks
+- `wincheck.c` / `wincheck.h` — Border pre-check and DFS win-path detection
+- `tests/` — Stdin game fixtures (`tests/fixtures/*.in`) and test runner (`tests/run_tests.sh`)
+
+## License
+
+[MIT](LICENSE)
