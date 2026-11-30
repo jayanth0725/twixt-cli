@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build with warnings as errors
+        run: make CFLAGS="-Wall -Wextra -Werror -g -O0 -MMD -MP"
+
+      - name: Run tests
+        run: make test

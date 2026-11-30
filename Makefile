@@ -19,6 +19,10 @@ $(TARGET): $(OBJ)
 
 -include $(DEP)
 
-.PHONY: all clean
+.PHONY: all clean test
+test: $(TARGET)
+	./tests/run_tests.sh
+
 clean:
 	rm -f $(OBJ) $(DEP) $(TARGET)
+
