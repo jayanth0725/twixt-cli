@@ -57,9 +57,8 @@ short checkPath(pinType board[24][24], short curr, short curc, short visited[24]
             if(nextLinkx>=0 && nextLinkx<=23 && nextLinky>0 && nextLinky<23){
                 if(!visited[nextLinkx][nextLinky]){
                     if(board[nextLinkx][nextLinky]==RConnected){
-                        printf("\n");
-                        if(arePinsConnected(curr,curc,nextLinkx,nextLinky,board)){ 
-                            if(checkPath(board,nextLinkx,nextLinky,visited,Red)) return 1;
+                        if(arePinsConnected(curr,curc,(short)nextLinkx,(short)nextLinky)){
+                            if(checkPath(board,(short)nextLinkx,(short)nextLinky,visited,Red)) return 1;
                         }
                     }
                 }
@@ -78,8 +77,8 @@ short checkPath(pinType board[24][24], short curr, short curc, short visited[24]
             if(nextLinkx>0 && nextLinkx<23 && nextLinky>=0 && nextLinky<=23){
                 if(!visited[nextLinkx][nextLinky]){
                     if(board[nextLinkx][nextLinky]==BConnected){
-                        if(arePinsConnected(curr,curc,nextLinkx,nextLinky,board)){ 
-                            if(checkPath(board,nextLinkx,nextLinky,visited,Blue)) return 1;
+                        if(arePinsConnected(curr,curc,(short)nextLinkx,(short)nextLinky)){
+                            if(checkPath(board,(short)nextLinkx,(short)nextLinky,visited,Blue)) return 1;
                         }
                     }
                 }
@@ -94,7 +93,7 @@ short winCheck(pinType board[24][24], pinType player){
 
     if(player==Red){
         if(prelimCheck(board,Red)){
-            short visited[24][24]={};
+            short visited[24][24] = {0};
             for(short i=0;i<24;i++){
                 if(board[0][i]==RConnected)
                     if(checkPath(board,0,i,visited,Red)) return 1;   
@@ -106,7 +105,7 @@ short winCheck(pinType board[24][24], pinType player){
 
     else{
         if(prelimCheck(board,Blue)){
-            short visited[24][24]={};
+            short visited[24][24] = {0};
             for(short i=0;i<24;i++){
                 if(board[i][0]==BConnected) 
                     if(checkPath(board,i,0,visited,Blue)) return 1;
