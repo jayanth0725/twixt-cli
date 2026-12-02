@@ -1,5 +1,8 @@
+#include <ctype.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "board.h"
 
 void printBoard(pinType board[24][24]){
@@ -44,22 +47,52 @@ void printBoard(pinType board[24][24]){
 } 
 
 
-void validPos(char* letter, short* number, short count, pinType board[24][24]){
+int validPos(char* letter, short* number, short count, pinType board[24][24]){
+    char buf[64];
 
-    short valid=0;
-    while(!valid){
-        *number=-1;
-        scanf(" %c%hd",letter,number);
-        short c;
-        while ((c = getchar()) != '\n' && c != EOF);
+    while(1){
+        if(fgets(buf,sizeof(buf),stdin)==NULL){
+            return 0;
+        }
+        if(strchr(buf,'\n')==NULL){
+            int ch;
+            while((ch=getchar())!='\n' && ch!=EOF);
+        }
 
-        if(*letter<'A' || *letter>'X' || *number==-1){
+        const char* p=buf;
+        while(*p==' ' || *p=='\t'){
+            p++;
+        }
+
+        char colChar=*p;
+        if(colChar<'A' || colChar>'X'){
+            printf("Invalid input! Please enter only capital letter and number from 0 to 23: ");
+            continue;
+        }
+        p++;
+
+        if(!isdigit((unsigned char)*p)){
             printf("Invalid input! Please enter only capital letter and number from 0 to 23: ");
             continue;
         }
 
-        if((*letter=='A' && *number==0) || (*letter=='X' && *number==0) || (*letter=='A' && *number==23) || (*letter=='X' && *number==23)){
-            printf("Invalid pin postion. Please enter a different pin position: ");
+        errno=0;
+        char* endptr=NULL;
+        long rowVal=strtol(p,&endptr,10);
+        const char* trail=endptr;
+        while(*trail==' ' || *trail=='\t' || *trail=='\r' || *trail=='\n'){
+            trail++;
+        }
+        if(errno==ERANGE || endptr==p || *trail!='\0' || rowVal<0 || rowVal>23){
+            printf("Invalid input! Please enter only capital letter and number from 0 to 23: ");
+            continue;
+        }
+
+        *letter=colChar;
+        *number=(short)rowVal;
+
+        if((*letter=='A' || *letter=='X') && (*number==0 || *number==23)){
+            printf("Invalid pin position. Please enter a different pin position: ");
             continue;
         }
 
@@ -71,15 +104,14 @@ void validPos(char* letter, short* number, short count, pinType board[24][24]){
         if(count%2 && (*number==0 || *number==23)){
             printf("Blue Player's pins cannot be placed in this row. Please enter a different pin position: ");
             continue;
-        }  
+        }
 
         if(board[*number][*letter-'A']==Unused){
-            return;
+            return 1;
         }
-        
-        else printf("Pin %c%d has already been used! Please enter different pin position: ",*letter,*number);
-    } 
-    return;
+
+        printf("Pin %c%d has already been used! Please enter a different pin position: ",*letter,*number);
+    }
 }
 
 
