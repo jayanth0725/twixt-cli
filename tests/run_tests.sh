@@ -15,6 +15,7 @@ run_case() {
     local name="$1"
     local fixture="$ROOT_DIR/tests/fixtures/$2"
     local expected="$3"
+    local forbidden="${4:-}"
     local output
 
     if ! output=$("$BIN" < "$fixture"); then
@@ -23,19 +24,30 @@ run_case() {
         return
     fi
 
-    if printf '%s\n' "$output" | grep -Fq "$expected"; then
-        echo "PASS: $name"
-    else
+    if ! printf '%s\n' "$output" | grep -Fq "$expected"; then
         echo "FAIL: $name (expected '$expected')"
         failures=$((failures + 1))
+        return
     fi
+
+    if [ -n "$forbidden" ] && printf '%s\n' "$output" | grep -Fq "$forbidden"; then
+        echo "FAIL: $name (unexpected '$forbidden')"
+        failures=$((failures + 1))
+        return
+    fi
+
+    echo "PASS: $name"
 }
 
-run_case "red_win_1" "red_win_1.in" "Player Red wins! Game over"
-run_case "red_win_2" "red_win_2.in" "Player Red wins! Game over"
-run_case "red_win_3" "red_win_3.in" "Player Red wins! Game over"
-run_case "blue_win"  "blue_win.in"  "Player Blue wins! Game over"
-run_case "resign"    "resign.in"    "Player Red resigned. Player Blue wins!"
+run_case "red_win_1"     "red_win_1.in"     "Player Red wins! Game over"
+run_case "red_win_2"     "red_win_2.in"     "Player Red wins! Game over"
+run_case "red_win_3"     "red_win_3.in"     "Player Red wins! Game over"
+run_case "blue_win"      "blue_win.in"      "Player Blue wins! Game over"
+run_case "resign_blue"   "resign.in"        "Player Blue resigned. Player Red wins!"
+run_case "resign_red"    "resign_red.in"    "Player Red resigned. Player Blue wins!"
+run_case "invalid_input" "invalid_input.in" "Player Blue resigned. Player Red wins!"
+run_case "cross_link"    "cross_link.in"    "Pin F5 auto-linked to pin D6" "Pin C5 auto-linked to pin E6"
+run_case "eof"           "eof.in"           "Input ended. Exiting game."   "resigned"
 
 if [ "$failures" -ne 0 ]; then
     echo "$failures test(s) failed." >&2
