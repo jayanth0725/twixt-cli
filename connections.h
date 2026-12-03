@@ -1,11 +1,18 @@
 #ifndef CONNECTIONS_H
 #define CONNECTIONS_H
+
+#include <stdbool.h>
 #include "board.h"
 
-short arePinsConnected(short row1, short col1, short row2, short col2);
+#define KNIGHT_MOVE_COUNT 8
 
-short crossLink(short row1, short col1, short row2, short col2);
+/* Opposite directions are paired at indices i and (KNIGHT_MOVE_COUNT - 1 - i). */
+extern const int KNIGHT_MOVES[KNIGHT_MOVE_COUNT][2];
 
-void AutoLink(char letter, short number, pinType board[24][24], pinType player);
+bool arePinsConnected(const GameState *game, int row1, int col1, int row2, int col2);
+
+bool crossLink(const GameState *game, int row1, int col1, int row2, int col2);
+
+void autoLink(GameState *game, char letter, int number, pinType player);
 
 #endif

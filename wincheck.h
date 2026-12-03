@@ -1,12 +1,14 @@
 #ifndef WINCHECK_H
 #define WINCHECK_H
+
+#include <stdbool.h>
 #include "board.h"
 #include "connections.h"
 
-short prelimCheck(pinType board[24][24], pinType player);
+bool prelimCheck(const GameState *game, pinType player);
 
-short checkPath(pinType board[24][24], short curr, short curc, short visited[24][24], pinType player);
+bool checkPath(const GameState *game, int curr, int curc, bool visited[BOARD_SIZE][BOARD_SIZE], pinType player);
 
-short winCheck(pinType board[24][24], pinType player);
+bool winCheck(const GameState *game, pinType player);
 
 #endif
