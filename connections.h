@@ -15,4 +15,6 @@ bool crossLink(const GameState *game, int row1, int col1, int row2, int col2);
 
 void autoLink(GameState *game, char letter, int number, pinType player);
 
+void printLinks(const GameState *game);
+
 #endif

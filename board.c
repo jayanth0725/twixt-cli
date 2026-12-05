@@ -56,45 +56,63 @@ void printBoard(const GameState *game){
     }
 }
 
-bool validPos(char *letter, int *number, const GameState *game){
+static bool eqIgnoreCase(const char *a, const char *b){
+    while(*a && *b){
+        if(tolower((unsigned char)*a) != tolower((unsigned char)*b)){
+            return false;
+        }
+        a++;
+        b++;
+    }
+    return *a == *b;
+}
+
+InputAction readInput(char *letter, int *number, const GameState *game){
     char buf[64];
     pinType player = currentPlayer(game);
 
     while(1){
         if(fgets(buf, sizeof(buf), stdin) == NULL){
-            return false;
+            return ACTION_EOF;
         }
         if(strchr(buf, '\n') == NULL){
             int ch;
             while((ch = getchar()) != '\n' && ch != EOF);
         }
 
-        const char *p = buf;
-        while(*p == ' ' || *p == '\t'){
-            p++;
+        char *start = buf;
+        while(*start == ' ' || *start == '\t' || *start == '\r' || *start == '\n'){
+            start++;
         }
 
-        char colChar = *p;
-        if(colChar < 'A' || colChar > 'A' + BOARD_SIZE - 1){
-            printf("Invalid input! Please enter only capital letter and number from 0 to %d: ", BOARD_SIZE - 1);
+        size_t len = strlen(start);
+        while(len > 0 && (start[len - 1] == ' ' || start[len - 1] == '\t' ||
+                          start[len - 1] == '\r' || start[len - 1] == '\n')){
+            start[--len] = '\0';
+        }
+
+        if(len == 0){
+            printf("Please enter a coordinate (e.g. B1) or 'help': ");
             continue;
         }
-        p++;
 
-        if(!isdigit((unsigned char)*p)){
-            printf("Invalid input! Please enter only capital letter and number from 0 to %d: ", BOARD_SIZE - 1);
+        if(eqIgnoreCase(start, "resign")) return ACTION_RESIGN;
+        if(eqIgnoreCase(start, "links"))  return ACTION_LINKS;
+        if(eqIgnoreCase(start, "board"))  return ACTION_BOARD;
+        if(eqIgnoreCase(start, "help") || strcmp(start, "?") == 0) return ACTION_HELP;
+        if(eqIgnoreCase(start, "quit") || eqIgnoreCase(start, "exit")) return ACTION_QUIT;
+
+        char colChar = (char)toupper((unsigned char)start[0]);
+        if(colChar < 'A' || colChar > 'A' + BOARD_SIZE - 1 || !isdigit((unsigned char)start[1])){
+            printf("Invalid input! Enter a coordinate (A0-X23) or 'help': ");
             continue;
         }
 
         errno = 0;
         char *endptr = NULL;
-        long rowVal = strtol(p, &endptr, 10);
-        const char *trail = endptr;
-        while(*trail == ' ' || *trail == '\t' || *trail == '\r' || *trail == '\n'){
-            trail++;
-        }
-        if(errno == ERANGE || endptr == p || *trail != '\0' || rowVal < 0 || rowVal > BOARD_SIZE - 1){
-            printf("Invalid input! Please enter only capital letter and number from 0 to %d: ", BOARD_SIZE - 1);
+        long rowVal = strtol(start + 1, &endptr, 10);
+        if(errno == ERANGE || endptr == start + 1 || *endptr != '\0' || rowVal < 0 || rowVal > BOARD_SIZE - 1){
+            printf("Invalid input! Enter a coordinate (A0-X23) or 'help': ");
             continue;
         }
 
@@ -120,7 +138,7 @@ bool validPos(char *letter, int *number, const GameState *game){
         }
 
         if(game->board[*number][*letter - 'A'] == Unused){
-            return true;
+            return ACTION_MOVE;
         }
 
         printf("Pin %c%d has already been used! Please enter a different pin position: ", *letter, *number);

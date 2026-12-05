@@ -89,3 +89,45 @@ void autoLink(GameState *game, char letter, int number, pinType player){
         game->board[number][col] = pinColour;
     }
 }
+
+static void printPlayerLinks(const GameState *game, pinType connectedPin, const char *label){
+    int count = 0;
+    printf("  %-5s ", label);
+    for(int r = 0; r < BOARD_SIZE; r++){
+        for(int c = 0; c < BOARD_SIZE; c++){
+            if(game->board[r][c] != connectedPin || game->adj[r][c] == 0) continue;
+            for(int k = KNIGHT_MOVE_COUNT / 2; k < KNIGHT_MOVE_COUNT; k++){
+                if(game->adj[r][c] & (1u << k)){
+                    int nr = r + KNIGHT_MOVES[k][0];
+                    int nc = c + KNIGHT_MOVES[k][1];
+                    if(count > 0) printf(", ");
+                    printf("%c%d-%c%d", 'A' + c, r, 'A' + nc, nr);
+                    count++;
+                }
+            }
+        }
+    }
+    if(count == 0) printf("(none)");
+    printf("\n");
+}
+
+void printLinks(const GameState *game){
+    bool hasAny = false;
+    for(int r = 0; r < BOARD_SIZE && !hasAny; r++){
+        for(int c = 0; c < BOARD_SIZE; c++){
+            if(game->adj[r][c] != 0){
+                hasAny = true;
+                break;
+            }
+        }
+    }
+
+    if(!hasAny){
+        printf("No active links yet.\n");
+        return;
+    }
+
+    printf("Active links:\n");
+    printPlayerLinks(game, RConnected, "Red:");
+    printPlayerLinks(game, BConnected, "Blue:");
+}

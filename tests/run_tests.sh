@@ -47,6 +47,11 @@ run_case "resign_blue"   "resign.in"        "Player Blue resigned. Player Red wi
 run_case "resign_red"    "resign_red.in"    "Player Red resigned. Player Blue wins!"
 run_case "invalid_input" "invalid_input.in" "Player Blue resigned. Player Red wins!"
 run_case "cross_link"    "cross_link.in"    "Pin F5 auto-linked to pin D6" "Pin C5 auto-linked to pin E6"
+run_case "cross_link_ls" "cross_link.in"    "F5-D6"
+run_case "cmd_empty"     "commands.in"      "No active links yet."
+run_case "cmd_red_link"  "commands.in"      "E1-F3"
+run_case "cmd_blue_link" "commands.in"      "A2-C3"
+run_case "cmd_quit"      "commands.in"      "Game ended."
 run_case "eof"           "eof.in"           "Input ended. Exiting game."   "resigned"
 
 if [ "$failures" -ne 0 ]; then
