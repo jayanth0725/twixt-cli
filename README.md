@@ -53,8 +53,13 @@ make clean    # Remove object files, dependency files, and binary
 
 ## Controls
 
-- **Place a pin:** Enter `<Letter><Number>` with an uppercase column (`A`–`X`) and row (`0`–`23`), e.g. `B1` or `G15`.
-- **Continue or resign:** After each move, enter `y` to continue or `N` to stop and resign.
+- **Place a pin:** Enter `<Letter><Number>` (case-insensitive column `A`–`X` and row `0`–`23`), e.g. `B1`, `b1`, or `G15`.
+- **Inline commands** (entered at the turn prompt, case-insensitive):
+  - `links` — List all active links for Red and Blue
+  - `board` — Reprint the board
+  - `help` / `?` — Show available commands
+  - `resign` — Resign the current game (declares the opponent winner)
+  - `quit` / `exit` — Exit immediately without declaring a winner
 
 ## Project Structure
 
